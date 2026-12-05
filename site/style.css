@@ -197,11 +197,15 @@ main,
   }
 }
 
-#snow-toggle[aria-pressed="true"] {
+#effect-toggle[hidden] {
+  display: none;
+}
+
+#effect-toggle[aria-pressed="true"] {
   border-color: var(--accent);
 }
 
-.snow {
+.effect {
   position: fixed;
   inset: 0;
   width: 100%;
