@@ -62,7 +62,7 @@
       "a11y.menuToggle": "Toggle navigation menu",
       "a11y.portraitZoom": "Enlarge portrait photo",
       "a11y.themeToggle": "Toggle color theme",
-      "a11y.snowToggle": "Let it snow",
+      "a11y.effectToggle": "Toggle seasonal effect",
       "a11y.langSwitcher": "Choose language"
     },
     de: {
@@ -125,7 +125,7 @@
       "a11y.menuToggle": "Navigationsmenü umschalten",
       "a11y.portraitZoom": "Porträtfoto vergrößern",
       "a11y.themeToggle": "Farbschema umschalten",
-      "a11y.snowToggle": "Schnee an/aus",
+      "a11y.effectToggle": "Saisonalen Effekt an/aus",
       "a11y.langSwitcher": "Sprache wählen"
     },
     zh: {
@@ -188,7 +188,7 @@
       "a11y.menuToggle": "切换导航菜单",
       "a11y.portraitZoom": "放大头像照片",
       "a11y.themeToggle": "切换配色主题",
-      "a11y.snowToggle": "下雪开关",
+      "a11y.effectToggle": "切换季节特效",
       "a11y.langSwitcher": "选择语言"
     }
   };
