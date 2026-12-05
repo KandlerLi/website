@@ -2,10 +2,11 @@
   // from/to are MM-DD, inclusive; a range may wrap the new year. First match wins.
   var SEASONS = [
     { id: "snow", from: "12-01", to: "01-06", icon: "❄️", glyphs: ["❄", "❄", "*"], max: 80, tint: true },
-    { id: "spring", from: "03-20", to: "05-31", icon: "🌸", glyphs: ["🌸"], max: 30, spin: true },
+    { id: "confetti", from: "01-07", to: "02-29", icon: "🎉", colors: ["#e63946", "#f4a261", "#2a9d8f", "#457b9d", "#9b5de5", "#ffbe0b"], max: 60, spin: true },
+    { id: "spring", from: "03-01", to: "05-31", icon: "🌸", glyphs: ["🌸"], max: 30, spin: true },
     { id: "summer", from: "06-01", to: "08-31", icon: "🦋", glyphs: ["🦋"], max: 15, rise: true },
     { id: "halloween", from: "10-25", to: "11-01", icon: "🎃", glyphs: ["👻", "🦇", "🎃"], max: 25, rise: true },
-    { id: "autumn", from: "09-22", to: "11-15", icon: "🍁", glyphs: ["🍂", "🍁"], max: 30, spin: true }
+    { id: "autumn", from: "09-01", to: "11-30", icon: "🍁", glyphs: ["🍂", "🍁"], max: 30, spin: true }
   ];
   var KEY = "site-effect";
 
@@ -50,7 +51,8 @@
       sway: Math.random() * Math.PI * 2,
       swaySpeed: 0.005 + Math.random() * 0.015,
       angle: Math.random() * Math.PI * 2,
-      glyph: season.glyphs[Math.floor(Math.random() * season.glyphs.length)]
+      glyph: season.glyphs && season.glyphs[Math.floor(Math.random() * season.glyphs.length)],
+      color: season.colors && season.colors[Math.floor(Math.random() * season.colors.length)]
     };
   }
 
@@ -67,7 +69,6 @@
     var w = window.innerWidth;
     var h = window.innerHeight;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = color;
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
       p.y += season.rise ? -p.speed : p.speed;
@@ -79,8 +80,16 @@
       ctx.save();
       ctx.translate(p.x + Math.sin(p.sway) * 20, p.y);
       if (season.spin) ctx.rotate(p.angle + Math.sin(p.sway) * 0.8);
-      ctx.font = p.size + "px sans-serif";
-      ctx.fillText(p.glyph, 0, 0);
+      if (p.color) {
+        // Squashing the height over time makes a paper strip look like it tumbles.
+        ctx.scale(1, Math.cos(p.sway * 3));
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 6, -p.size / 4, p.size / 3, p.size / 2);
+      } else {
+        ctx.fillStyle = color;
+        ctx.font = p.size + "px sans-serif";
+        ctx.fillText(p.glyph, 0, 0);
+      }
       ctx.restore();
     }
     frame = window.requestAnimationFrame(tick);
