@@ -562,11 +562,26 @@ main {
   .portrait-dialog[open] { animation: none; }
 }
 
-/* Print: a light, compact CV on A4 whatever theme or effect is active. */
+/* Heading icons live in data-icon, so print can drop them. */
+[data-icon]::before {
+  content: attr(data-icon) " ";
+}
+
+.print-only {
+  display: none;
+}
+
+/* Print: a classic CV on A4, whatever theme or effect is active. */
 
 @page {
   size: A4;
-  margin: 12mm 14mm;
+  margin: 16mm 17mm 18mm;
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 8pt Georgia, "Times New Roman", serif;
+    color: #777;
+  }
 }
 
 @media print {
@@ -575,17 +590,17 @@ main {
   :root:not([data-theme="light"]) {
     --bg: #ffffff;
     --fg: #1a1a1a;
-    --muted: #4a4a4a;
-    --accent: #5f4b8b;
-    --border: #d0d0d0;
-    --card-bg: #ffffff;
+    --muted: #555555;
+    --accent: #2f3e5c;
+    --border: #bbbbbb;
     color-scheme: light;
   }
 
   body {
     background: none;
-    font-size: 9pt;
-    line-height: 1.35;
+    font-family: Georgia, "Times New Roman", "Noto Serif CJK SC", serif;
+    font-size: 9.5pt;
+    line-height: 1.4;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -594,8 +609,14 @@ main {
   .effect,
   .portrait-dialog,
   .site-footer,
-  .contact-list li:has(a[href="card"]) {
+  #personal,
+  #contact,
+  [data-icon]::before {
     display: none !important;
+  }
+
+  .print-only {
+    display: block;
   }
 
   main,
@@ -604,29 +625,48 @@ main {
     padding: 0;
   }
 
+  /* Header: name and contact left, photo right. */
   .hero {
-    gap: 6mm;
-    padding: 0 0 4mm;
-    margin-bottom: 4mm;
-    border-bottom: 2px solid var(--accent);
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: flex-start;
     flex-wrap: nowrap;
-  }
-
-  .hero > div::after {
-    content: "www.jkandler.de";
-    display: block;
-    margin-top: 1mm;
-    color: var(--muted);
+    gap: 8mm;
+    padding: 0 0 4mm;
+    margin-bottom: 5mm;
+    border-bottom: 1.5pt solid var(--accent);
   }
 
   .portrait {
-    width: 26mm;
-    height: 26mm;
-    border-width: 1px;
+    width: 27mm;
+    height: 36mm;
+    border-radius: 1mm;
+    border: 0;
   }
 
   .hero h1 {
-    font-size: 20pt;
+    font-size: 24pt;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+  }
+
+  .title {
+    margin-top: 1mm;
+    font-size: 12pt;
+    font-weight: 400;
+    color: var(--fg);
+  }
+
+  .tagline {
+    margin-top: 0.5mm;
+    font-style: italic;
+  }
+
+  .print-contact {
+    margin: 3mm 0 0;
+    font-size: 8.5pt;
+    color: var(--muted);
   }
 
   section[id] {
@@ -637,14 +677,25 @@ main {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     padding: 0;
-    margin: 0 0 4mm;
+    margin: 0 0 5mm;
   }
 
-  h2 {
-    font-size: 12pt;
+  .profile {
+    color: var(--fg);
+  }
+
+  /* Section headings: small caps line across the page. */
+  h2,
+  .career-subheading {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
     color: var(--accent);
-    border-bottom-color: var(--accent);
-    margin-bottom: 2mm;
+    border-bottom: 0.75pt solid var(--border);
+    padding-bottom: 1mm;
+    margin: 0 0 2.5mm;
   }
 
   h2,
@@ -654,35 +705,63 @@ main {
     break-after: avoid;
   }
 
+  /* Dates right-aligned on the same line. */
+  .employer h3 .dates,
+  .project h4 .dates,
+  .plain-list .dates {
+    float: right;
+    font-size: 9pt;
+    font-style: normal;
+    color: var(--muted);
+  }
+
   .employer {
     margin-top: 3mm;
   }
 
-  .employer h3,
-  .career-subheading {
+  .employer h3 {
     font-size: 10.5pt;
+    margin: 0 0 0.5mm;
+  }
+
+  .role {
+    font-style: italic;
+    margin: 0 0 1.5mm;
   }
 
   .project {
     background: none;
     border: 0;
-    border-left: 2px solid var(--border);
     border-radius: 0;
-    padding: 0 0 0 3mm;
-    margin: 2mm 0;
+    padding: 0 0 0 4mm;
+    margin: 1.5mm 0 2.5mm;
     break-inside: avoid;
   }
 
   .project h4 {
-    font-size: 10pt;
-    margin-bottom: 1mm;
+    font-size: 9.5pt;
+    margin: 0 0 0.5mm;
+  }
+
+  .project ul {
+    margin: 0 0 0.5mm;
+    padding-left: 4mm;
   }
 
   .project li {
-    margin-bottom: 0.5mm;
+    margin-bottom: 0.3mm;
+  }
+
+  .skills-used {
+    font-size: 8.5pt;
+    font-style: italic;
   }
 
   .career-education {
+    margin-top: 5mm;
+  }
+
+  .career-education .plain-list + .career-subheading {
     margin-top: 4mm;
   }
 
@@ -691,16 +770,18 @@ main {
     break-inside: avoid;
   }
 
-  /* Floats, not a grid: Chrome moves an unbreakable grid to the next page whole. */
+  /* Skills as a two-column table; floats, since Chrome won't split a grid across pages. */
   .skills dt {
     float: left;
     clear: left;
-    width: 42mm;
+    width: 44mm;
     margin: 0 0 1.5mm;
+    font-weight: 700;
   }
 
   .skills dd {
-    margin: 0 0 1.5mm 46mm;
+    margin: 0 0 1.5mm 47mm;
+    color: var(--fg);
     break-inside: avoid;
   }
 
@@ -708,20 +789,6 @@ main {
     content: "";
     display: block;
     clear: both;
-  }
-
-  .skills-used {
-    font-size: 8.5pt;
-  }
-
-  .contact-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1mm 8mm;
-  }
-
-  .contact-list li {
-    margin: 0;
   }
 
   a,
