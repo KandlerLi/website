@@ -21,7 +21,7 @@ jobs:
     with:
       aws_region: eu-central-1
       post_apply_command: |
-        aws s3 sync site/ "s3://$(terraform output -raw bucket_name)" --delete
+        aws s3 sync site/ "s3://$(terraform output -raw bucket_name)" --delete --cache-control "no-cache"
         aws cloudfront create-invalidation \
           --distribution-id "$(terraform output -raw distribution_id)" \
           --paths '/*'
