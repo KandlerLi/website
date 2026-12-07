@@ -561,3 +561,172 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .portrait-dialog[open] { animation: none; }
 }
+
+/* Print: a light, compact CV on A4 whatever theme or effect is active. */
+
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #4a4a4a;
+    --accent: #5f4b8b;
+    --border: #d0d0d0;
+    --card-bg: #ffffff;
+    color-scheme: light;
+  }
+
+  body {
+    background: none;
+    font-size: 9pt;
+    line-height: 1.35;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .topbar,
+  .effect,
+  .portrait-dialog,
+  .site-footer,
+  .contact-list li:has(a[href="card"]) {
+    display: none !important;
+  }
+
+  main,
+  .hero {
+    max-width: none;
+    padding: 0;
+  }
+
+  .hero {
+    gap: 6mm;
+    padding: 0 0 4mm;
+    margin-bottom: 4mm;
+    border-bottom: 2px solid var(--accent);
+    flex-wrap: nowrap;
+  }
+
+  .hero > div::after {
+    content: "www.jkandler.de";
+    display: block;
+    margin-top: 1mm;
+    color: var(--muted);
+  }
+
+  .portrait {
+    width: 26mm;
+    height: 26mm;
+    border-width: 1px;
+  }
+
+  .hero h1 {
+    font-size: 20pt;
+  }
+
+  section[id] {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    padding: 0;
+    margin: 0 0 4mm;
+  }
+
+  h2 {
+    font-size: 12pt;
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    margin-bottom: 2mm;
+  }
+
+  h2,
+  h3,
+  h4,
+  dt {
+    break-after: avoid;
+  }
+
+  .employer {
+    margin-top: 3mm;
+  }
+
+  .employer h3,
+  .career-subheading {
+    font-size: 10.5pt;
+  }
+
+  .project {
+    background: none;
+    border: 0;
+    border-left: 2px solid var(--border);
+    border-radius: 0;
+    padding: 0 0 0 3mm;
+    margin: 2mm 0;
+    break-inside: avoid;
+  }
+
+  .project h4 {
+    font-size: 10pt;
+    margin-bottom: 1mm;
+  }
+
+  .project li {
+    margin-bottom: 0.5mm;
+  }
+
+  .career-education {
+    margin-top: 4mm;
+  }
+
+  .plain-list li {
+    margin-bottom: 1.5mm;
+    break-inside: avoid;
+  }
+
+  /* Floats, not a grid: Chrome moves an unbreakable grid to the next page whole. */
+  .skills dt {
+    float: left;
+    clear: left;
+    width: 42mm;
+    margin: 0 0 1.5mm;
+  }
+
+  .skills dd {
+    margin: 0 0 1.5mm 46mm;
+    break-inside: avoid;
+  }
+
+  .skills::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  .skills-used {
+    font-size: 8.5pt;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1mm 8mm;
+  }
+
+  .contact-list li {
+    margin: 0;
+  }
+
+  a,
+  a:visited {
+    color: inherit;
+    text-decoration: none;
+  }
+}
